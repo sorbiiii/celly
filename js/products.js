@@ -39,7 +39,7 @@ const DATA = {
    "photos": []
   },
   {
-   "name": "Jeans",
+   "name": "Jeans virgola",
    "price": 49.99,
    "description": "",
    "category": "pochette",
