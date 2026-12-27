@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin — Rovere & Cielo</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.admin{max-width:640px;margin:0 auto;display:grid;gap:14px;padding:24px 20px 100px}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid #000;border-radius:0;background:#fff;color:#000}
+input[type=color]{width:60px;height:42px;padding:2px}
+.row{display:flex;gap:10px;align-items:center}.row button{white-space:nowrap}
+details{border-bottom:1px solid #000;padding:10px 0}details>div{display:grid;gap:10px;padding-top:12px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs img{width:70px;height:90px;object-fit:cover}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #000;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<form id="setup" class="admin" hidden>
+  <h2>Primo accesso su questo dispositivo</h2>
+  <p>Su GitHub vai in Settings → Developer settings → Fine-grained tokens. Crea un token solo per il repository del sito, con il permesso “Contents: Read and write”.</p>
+  <input id="repo" placeholder="utente/repository" required>
+  <input id="token" type="password" placeholder="Token GitHub" required>
+  <input id="newPass" type="password" placeholder="Scegli una password (almeno 8 caratteri)" minlength="8" required>
+  <button class="apply">Salva ed entra</button>
+</form>
+<form id="login" class="admin" hidden>
+  <h2>Admin</h2>
+  <input id="pass" type="password" placeholder="Password" required>
+  <button class="apply">Entra</button>
+  <button type="button" id="reset">Password dimenticata: ricomincia</button>
+</form>
+<div id="panel" hidden>
+  <div class="admin">
+    <h2>Categorie</h2>
+    <div id="cats" class="options"></div>
+    <div class="row"><input id="newCat" placeholder="Nuova categoria"><button id="addCat">Aggiungi</button></div>
+    <div class="row"><input id="newColor" placeholder="Nuovo colore"><input id="newHex" type="color"><button id="addColor">Aggiungi</button></div>
+    <h2>Articoli</h2>
+    <select id="filter" aria-label="Mostra categoria"></select>
+    <button id="addItem" class="apply">Nuovo articolo</button>
+    <div id="items"></div>
+  </div>
+  <div class="bar"><span id="status" role="status"></span><button id="publish" class="apply">Pubblica</button></div>
+</div>
+<p id="msg" class="admin" role="alert"></p>
+<script src="js/admin.js"></script>
+</body>
+</html>
