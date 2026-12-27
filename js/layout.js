@@ -4,17 +4,17 @@ function renderHeader(){
   const header = document.querySelector('header');
   if(!header) return;
   header.innerHTML = `
-    <button class="menu-btn" id="openMainMenu" aria-label="Apri menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
     <a href="index.html" class="brand">Rovere &amp; Cielo</a>
-    <button class="cart-btn" aria-label="Carrello (in arrivo)" title="Carrello — presto disponibile">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9" cy="21" r="1"></circle>
-        <circle cx="20" cy="21" r="1"></circle>
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-      </svg>
-    </button>
+    <div class="header-actions">
+      <button class="filters-link" id="openFilters">FILTRI</button>
+      <button class="cart-btn" aria-label="Carrello (in arrivo)" title="Carrello — presto disponibile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+      </button>
+    </div>
   `;
 }
 
