@@ -117,3 +117,23 @@ header>:not(.burger,.brand){transition:visibility 0s .2s}
   .alt-view .card>a:first-child>div:not(.img){margin-top:8px}
   .alt-view .plus{position:static;display:block;margin:0;line-height:30px}
 }
+
+/* Footer e pagine di testo */
+.site-footer{padding:80px 20px 32px;text-transform:uppercase;font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 20px}
+.cols div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cols h2{font:700 13px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;margin:0 0 8px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;margin:80px 0 32px}
+.crumbs a+a::before{content:"/";margin-right:8px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.page{max-width:680px;min-height:70vh}
+.page h1{font-size:18px;font-weight:400;text-transform:uppercase}
+.page h2{font-size:14px;font-weight:700;margin-top:32px}
+.page table{width:100%;border-collapse:collapse}
+.page td,.page th{border-bottom:1px solid #000;padding:8px 4px;text-align:left}
+.page a{text-decoration:underline}
+mark{background:#fff3a3}
+@media(min-width:861px){
+  .site-footer{margin-left:240px;padding:120px 40px 40px 0}
+  .cols{grid-template-columns:2fr 1.3fr 1.3fr 2fr;max-width:1000px}
+}
