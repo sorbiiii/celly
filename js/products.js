@@ -45,6 +45,22 @@ const DATA = {
    "category": "pochette",
    "color": "Marrone",
    "photos": []
+  },
+  {
+   "name": "Pochette PROVA con il punto",
+   "price": 10.99,
+   "description": "Pochette PROVA con il punto",
+   "category": "pochette",
+   "color": "Blu",
+   "photos": []
+  },
+  {
+   "name": "Pochette PROVA con la virgola",
+   "price": 10.99,
+   "description": "Pochette PROVA con la virgola",
+   "category": "pochette",
+   "color": "Blu",
+   "photos": []
   }
  ]
 };
