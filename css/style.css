@@ -103,3 +103,17 @@ header>:not(.burger,.brand){transition:visibility 0s .2s}
 .menu-open header>:not(.burger,.brand){visibility:hidden;transition-delay:0s}
 .menu-open header{background:none;pointer-events:none}
 .menu-open header>.burger,.menu-open header>.brand{pointer-events:auto}
+
+/* PC: vista 2 = 4x2 a schermo, vista 3 = 6x3 */
+@media(min-width:861px){
+  .grid{--h:max(150px,calc((100vh - 92px) / 2 - 80px));row-gap:32px}
+  .card .img{aspect-ratio:auto;height:var(--h)}
+  .plus{margin-top:calc(var(--h) + 10px)}
+  .alt-view .grid{--h:max(90px,calc((100vh - 90px) / 3 - 60px));gap:20px}
+  .alt-view .card{text-align:center}
+  .alt-view .card h2,.alt-view .card .swatch{display:none}
+  .alt-view .card .img{background:#fff}
+  .alt-view .img img{object-fit:contain}
+  .alt-view .card>a:first-child>div:not(.img){margin-top:8px}
+  .alt-view .plus{position:static;display:block;margin:0;line-height:30px}
+}
