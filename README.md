@@ -27,6 +27,7 @@ rovere-e-cielo/
   name: "Nome della borsetta",
   price: 40,
   description: "Una breve descrizione della borsetta.",
+  color: "Celeste",          // un nome presente in COLORS
   category: "categoria1",   // categoria1, categoria2 o categoria3
   featured: false,            // true solo sulla borsetta più richiesta (una sola!)
   photos: ["borsa-celeste-1.jpg", "borsa-celeste-2.jpg", "borsa-celeste-3.jpg"]

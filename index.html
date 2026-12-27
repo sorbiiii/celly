@@ -4,55 +4,29 @@
 <meta charset="UTF-8">
 <title>Rovere & Cielo — Borsette</title>
 <meta name="description" content="Borsette scelte con cura, una ad una. Rovere & Cielo.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👜</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header></header>
 
-<!-- Pannello filtri: categoria + ordinamento, si apre a destra -->
-<aside id="filterPanel" class="filter-panel">
-  <div class="panel-head">
-    <button id="closeFilters" class="icon-btn" aria-label="Chiudi filtri">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-  </div>
-
-  <div class="panel-section">
-    <h3><span class="num">01</span> ORDINARE PER</h3>
-    <div id="sortList" class="panel-options"></div>
-  </div>
-
-  <div class="panel-section">
-    <h3><span class="num">02</span> CATEGORIA</h3>
-    <div id="categoryList" class="panel-options"></div>
-  </div>
-
-  <button id="applyFilters" class="btn apply-btn">VEDI RISULTATI</button>
+<aside id="filterPanel" class="filter-panel" inert>
+  <button id="closeFilters" class="close" aria-label="Chiudi filtri">×</button>
+  <div class="section"><h3><span class="num">01</span>Ordina</h3><div id="sortList" class="options"></div></div>
+  <div class="section"><h3><span class="num">02</span>Prezzo</h3><div>
+    <div class="range"><input type="range" id="minPrice" aria-label="Prezzo minimo"><input type="range" id="maxPrice" aria-label="Prezzo massimo"></div>
+    <p id="priceText"></p></div></div>
+  <div class="section"><h3><span class="num">03</span>Colore</h3><div id="colorList" class="options"></div></div>
+  <button id="applyFilters" class="apply">Vedi risultati</button>
 </aside>
-
 <div id="overlay" class="overlay"></div>
 
-<section id="featured"></section>
-
-<main>
-  <div class="shop">
-    <!-- Menu categorie: sempre visibile, orizzontale su mobile, colonna fissa su desktop -->
-    <nav id="categoryNav" class="category-nav"></nav>
-
-    <div class="shop-main">
-      <div id="grid" class="grid"></div>
-    </div>
-  </div>
-</main>
-
-<footer></footer>
+<main><div id="grid" class="grid"></div></main>
 
 <script src="js/config.js"></script>
 <script src="js/products.js"></script>
-<script src="js/app.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
