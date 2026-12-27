@@ -24,7 +24,7 @@ function renderGrid(){
         ${COLORS[p.color] ? `<i class="swatch" style="background:${COLORS[p.color]}" title="${p.color}"></i>` : ''}
       </a>
       <a class="plus" target="_blank" rel="noopener" aria-label="Chiedi ${esc(p.name)} su WhatsApp"
-         href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Ciao! Sono interessata alla borsetta "${p.name}".`)}">+</a>
+         href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Ciao! Sono interessata alla borsetta "${p.name}".`)}">Chiedi</a>
     </article>`).join('') : '<p class="empty">Nessuna borsetta con questi filtri. Prova a toglierne uno.</p>';
 }
 
