@@ -43,36 +43,6 @@ const DATA = {
    "photos": [
     "foto-1798395723798.jpg"
    ]
-  },
-  {
-   "name": "Jeans virgola",
-   "price": 49.99,
-   "description": "",
-   "category": "pochette",
-   "color": "Marrone",
-   "photos": [
-    "foto-1798395732529.jpg"
-   ]
-  },
-  {
-   "name": "Pochette PROVA con il punto",
-   "price": 10.99,
-   "description": "Pochette PROVA con il punto",
-   "category": "pochette",
-   "color": "Blu",
-   "photos": [
-    "foto-1798395740680.jpg"
-   ]
-  },
-  {
-   "name": "Pochette PROVA con la virgola",
-   "price": 10.99,
-   "description": "Pochette PROVA con la virgola",
-   "category": "pochette",
-   "color": "Blu",
-   "photos": [
-    "foto-1798395746258.jpg"
-   ]
   }
  ]
 };
