@@ -106,27 +106,19 @@ function renderProduct(){
   const info = document.createElement('div');
   info.className = 'product-info';
 
-  if(item.category && CATEGORIES[item.category]){
-    const tag = document.createElement('span');
-    tag.className = 'featured-tag';
-    tag.style.background = 'var(--denim)';
-    tag.textContent = CATEGORIES[item.category];
-    info.appendChild(tag);
-  }
-
   const h1 = document.createElement('h1');
   h1.textContent = item.name;
 
   const price = document.createElement('div');
   price.className = 'price';
-  price.textContent = item.price ? `€ ${Number(item.price).toFixed(2)}` : '';
+  price.textContent = item.price ? Number(item.price).toFixed(2).replace('.', ',') + ' EUR' : '';
 
   const desc = document.createElement('p');
   desc.className = 'description';
   desc.textContent = item.description || '';
 
   const btn = document.createElement('button');
-  btn.className = 'btn';
+  btn.className = 'ask';
   btn.textContent = 'Chiedi info su WhatsApp';
   btn.addEventListener('click', () => {
     const text = encodeURIComponent(`Ciao! Sono interessata alla borsetta "${item.name}".`);

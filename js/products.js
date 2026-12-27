@@ -11,12 +11,16 @@ const CATEGORIES = {
 //   (lasciala false sulle altre)
 // - photos: puoi mettere quante foto vuoi, anche nessuna
 
+// Colori del filtro: aggiungi qui quelli nuovi, poi usa lo stesso nome in "color".
+const COLORS = { Celeste: "#9fd0ea", Blu: "#3f5f87", Marrone: "#7a5a40" };
+
 const PRODUCTS = [
   {
     name: "Borsa Celeste Mini",
     price: 35,
     description: "Borsa compatta in tessuto celeste, perfetta per l'uso quotidiano.",
     category: "categoria1",
+    color: "Celeste",
     featured: true,
     photos: []
   },
@@ -25,6 +29,7 @@ const PRODUCTS = [
     price: 42,
     description: "Borsa in denim dal taglio classico, resistente e versatile.",
     category: "categoria2",
+    color: "Blu",
     featured: false,
     photos: []
   },
@@ -33,6 +38,7 @@ const PRODUCTS = [
     price: 55,
     description: "Borsa capiente color rovere, ideale per ogni occasione.",
     category: "categoria3",
+    color: "Marrone",
     featured: false,
     photos: []
   }

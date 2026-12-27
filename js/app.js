@@ -1,194 +1,80 @@
-// Vetrina: borsetta più richiesta in apertura, menu categorie sempre visibile
-// (orizzontale su mobile, colonna fissa su desktop), pannello filtri a destra.
-
-let activeCategory = 'all';
-let pendingCategory = 'all'; // scelta nel pannello filtri, non ancora applicata
-let activeSort = 'new';
-let pendingSort = 'new';
-
-const SORT_OPTIONS = [
-  ['new', 'NEW'],
-  ['price_asc', 'PREZZO CRESCENTE'],
-  ['price_desc', 'PREZZO DECRESCENTE']
-];
-
-function renderFeatured(){
-  const section = document.getElementById('featured');
-  const item = PRODUCTS.find(p => p.featured);
-  if(!item){ section.remove(); return; }
-
-  const index = PRODUCTS.indexOf(item);
-  const photo = item.photos && item.photos[0];
-
-  section.className = 'featured';
-  section.innerHTML = `
-    <div class="featured-inner">
-      <div class="featured-img">
-        ${photo ? `<img src="images/${photo}" alt="${item.name}">` : `<span class="ph">Foto in arrivo</span>`}
-      </div>
-      <div class="featured-info">
-        <span class="featured-tag">La più richiesta</span>
-        <h1>${item.name}</h1>
-        <div class="price">${item.price ? `€ ${Number(item.price).toFixed(2)}` : ''}</div>
-        <p>${item.description || ''}</p>
-        <a class="btn" href="product.html?id=${index}">Scoprila</a>
-      </div>
-    </div>
-  `;
-}
-
-/* ---------- Menu categorie: sempre visibile ---------- */
-
-function renderCategoryNav(){
-  const nav = document.getElementById('categoryNav');
-  const entries = [['all', 'Vedi tutto'], ...Object.entries(CATEGORIES)];
-
-  nav.innerHTML = '';
-  entries.forEach(([key, label], i) => {
-    const btn = document.createElement('button');
-    btn.className = 'category-nav-item' + (activeCategory === key ? ' active' : '');
-    btn.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span> ${label}`;
-    btn.addEventListener('click', () => {
-      activeCategory = key;
-      pendingCategory = key;
-      renderCategoryNav();
-      renderGrid();
-    });
-    nav.appendChild(btn);
-  });
-}
-
-/* ---------- Pannello filtri (destra) ---------- */
-
-function renderPanelCategories(){
-  const list = document.getElementById('categoryList');
-  const entries = [['all', 'Tutte'], ...Object.entries(CATEGORIES)];
-
-  list.innerHTML = '';
-  entries.forEach(([key, label]) => {
-    const btn = document.createElement('button');
-    btn.className = 'panel-option' + (pendingCategory === key ? ' active' : '');
-    btn.textContent = label;
-    btn.addEventListener('click', () => {
-      pendingCategory = key;
-      renderPanelCategories();
-    });
-    list.appendChild(btn);
-  });
-}
-
-function renderSortOptions(){
-  const list = document.getElementById('sortList');
-  list.innerHTML = '';
-  SORT_OPTIONS.forEach(([key, label]) => {
-    const btn = document.createElement('button');
-    btn.className = 'panel-option' + (pendingSort === key ? ' active' : '');
-    btn.textContent = label;
-    btn.addEventListener('click', () => {
-      pendingSort = key;
-      renderSortOptions();
-    });
-    list.appendChild(btn);
-  });
-}
-
-function openFilterPanel(){
-  pendingCategory = activeCategory;
-  pendingSort = activeSort;
-  renderPanelCategories();
-  renderSortOptions();
-  document.getElementById('filterPanel').classList.add('open');
-  document.getElementById('overlay').classList.add('open');
-}
-
-function closeFilterPanel(){
-  document.getElementById('filterPanel').classList.remove('open');
-  document.getElementById('overlay').classList.remove('open');
-}
-
-function applyFilters(){
-  activeCategory = pendingCategory;
-  activeSort = pendingSort;
-  renderCategoryNav();
-  renderGrid();
-  closeFilterPanel();
-}
-
-/* ---------- Griglia borsette ---------- */
+// Vetrina: griglia, categorie, filtri (ordine, prezzo, colore) e vista.
+const prices = PRODUCTS.map(p => p.price || 0);
+const MIN = Math.min(...prices), MAX = Math.max(...prices);
+const SORTS = [['new','Novità'],['asc','Prezzo crescente'],['desc','Prezzo decrescente']];
+let state = { cat: new URLSearchParams(location.search).get('c') || 'all', sort:'new', min:MIN, max:MAX, color:'' };
+let draft = { ...state };
+const $ = id => document.getElementById(id);
+const eur = n => Number(n).toFixed(2).replace('.', ',') + ' EUR';
 
 function renderGrid(){
-  const grid = document.getElementById('grid');
-  grid.innerHTML = '';
+  const items = PRODUCTS.map((p,i) => ({p,i})).filter(({p}) =>
+    (state.cat === 'all' || p.category === state.cat) &&
+    (p.price || 0) >= state.min && (p.price || 0) <= state.max &&
+    (!state.color || p.color === state.color)).reverse();
+  if(state.sort !== 'new') items.sort((a,b) => (a.p.price - b.p.price) * (state.sort === 'asc' ? 1 : -1));
 
-  let items = PRODUCTS
-    .map((item, index) => ({ item, index }))
-    .filter(({ item }) => activeCategory === 'all' || item.category === activeCategory);
+  $('grid').innerHTML = items.length ? items.map(({p,i}) => `
+    <article class="card">
+      <a href="product.html?id=${i}">
+        <div class="img">${p.photos?.[0] ? `<img src="images/${p.photos[0]}" alt="${p.name}" loading="lazy">` : 'Foto in arrivo'}</div>
+        <h2>${p.name}</h2>
+        <div>${p.price ? eur(p.price) : ''}</div>
+        ${COLORS[p.color] ? `<i class="swatch" style="background:${COLORS[p.color]}" title="${p.color}"></i>` : ''}
+      </a>
+      <a class="plus" target="_blank" rel="noopener" aria-label="Chiedi ${p.name} su WhatsApp"
+         href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Ciao! Sono interessata alla borsetta "${p.name}".`)}">+</a>
+    </article>`).join('') : '<p class="empty">Nessuna borsetta con questi filtri. Prova a toglierne uno.</p>';
+}
 
-  if(activeSort === 'price_asc'){
-    items.sort((a, b) => (a.item.price || 0) - (b.item.price || 0));
-  } else if(activeSort === 'price_desc'){
-    items.sort((a, b) => (b.item.price || 0) - (a.item.price || 0));
-  }
-  // "new" mantiene l'ordine in cui le borsette sono scritte in products.js (le più recenti in fondo),
-  // quindi le mostriamo dall'ultima aggiunta alla prima.
-  if(activeSort === 'new'){
-    items.reverse();
-  }
+function renderPanel(){
+  $('sortList').innerHTML = SORTS.map(([k,l]) => `<button data-sort="${k}" class="${draft.sort===k?'active':''}">${l}</button>`).join('');
+  $('colorList').innerHTML = [...new Set(PRODUCTS.map(p => p.color).filter(Boolean))].map(c =>
+    `<button data-color="${c}" class="${draft.color===c?'active':''}"><i class="swatch" style="background:${COLORS[c]}"></i>${c}</button>`).join('');
+  $('minPrice').value = draft.min; $('maxPrice').value = draft.max;
+  $('priceText').textContent = `${eur(draft.min)} - ${eur(draft.max)}`;
+}
 
-  if(!items.length){
-    const empty = document.createElement('div');
-    empty.className = 'empty';
-    empty.textContent = 'Nessuna borsetta in questa categoria, per ora.';
-    grid.appendChild(empty);
-    return;
-  }
+function setPanel(open){
+  if(open){ draft = { ...state }; renderPanel(); }
+  $('filterPanel').classList.toggle('open', open);
+  $('filterPanel').inert = !open;
+  $('overlay').classList.toggle('open', open);
+}
 
-  items.forEach(({ item, index }) => {
-    const card = document.createElement('a');
-    card.className = 'card';
-    card.href = `product.html?id=${index}`;
-
-    const imgWrap = document.createElement('div');
-    imgWrap.className = 'img';
-    const firstPhoto = item.photos && item.photos[0];
-    if(firstPhoto){
-      const img = document.createElement('img');
-      img.src = 'images/' + firstPhoto;
-      img.alt = item.name;
-      imgWrap.appendChild(img);
-    } else {
-      const ph = document.createElement('span');
-      ph.className = 'ph';
-      ph.textContent = 'Foto in arrivo';
-      imgWrap.appendChild(ph);
-    }
-
-    const body = document.createElement('div');
-    body.className = 'body';
-
-    const h3 = document.createElement('h3');
-    h3.textContent = item.name;
-
-    const price = document.createElement('div');
-    price.className = 'price';
-    price.textContent = item.price ? `€ ${Number(item.price).toFixed(2)}` : '';
-
-    body.appendChild(h3);
-    body.appendChild(price);
-
-    card.appendChild(imgWrap);
-    card.appendChild(body);
-    grid.appendChild(card);
-  });
+function setCategory(cat){
+  state.cat = cat;
+  document.querySelectorAll('[data-cat]').forEach(a => a.classList.toggle('active', a.dataset.cat === cat));
+  history.replaceState(null, '', '?c=' + cat);
+  renderGrid();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderFeatured();
-  renderCategoryNav();
   renderGrid();
-
-  document.getElementById('openFilters').addEventListener('click', openFilterPanel);
-  document.getElementById('closeFilters').addEventListener('click', closeFilterPanel);
-  document.getElementById('applyFilters').addEventListener('click', applyFilters);
-  document.getElementById('overlay').addEventListener('click', closeFilterPanel);
+  ['minPrice','maxPrice'].forEach(id => {
+    const el = $(id); el.min = MIN; el.max = MAX;
+    el.addEventListener('input', () => {
+      const a = +$('minPrice').value, b = +$('maxPrice').value;
+      draft.min = Math.min(a,b); draft.max = Math.max(a,b);
+      $('priceText').textContent = `${eur(draft.min)} - ${eur(draft.max)}`;
+    });
+  });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-cat],[data-sort],[data-color],[data-view],#openFilters,#closeFilters,#applyFilters,#overlay');
+    if(!t) return;
+    const d = t.dataset;
+    if(d.cat){ e.preventDefault(); setCategory(d.cat); }
+    else if(d.sort){ draft.sort = d.sort; renderPanel(); }
+    else if(d.color){ draft.color = draft.color === d.color ? '' : d.color; renderPanel(); }
+    else if(d.view){
+      document.body.classList.toggle('alt-view', d.view === '3');
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b === t));
+    }
+    else if(t.id === 'openFilters') setPanel(true);
+    else {
+      if(t.id === 'applyFilters'){ state = { ...draft, cat: state.cat }; renderGrid(); }
+      setPanel(false);
+    }
+  });
+  addEventListener('keydown', e => { if(e.key === 'Escape') setPanel(false); });
 });
