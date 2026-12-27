@@ -4,6 +4,9 @@ function renderHeader(){
   const header = document.querySelector('header');
   if(!header) return;
   header.innerHTML = `
+    <button class="menu-btn" id="openMainMenu" aria-label="Apri menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a href="index.html" class="brand">Rovere &amp; Cielo</a>
     <button class="cart-btn" aria-label="Carrello (in arrivo)" title="Carrello — presto disponibile">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

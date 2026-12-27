@@ -106,6 +106,14 @@ function renderProduct(){
   const info = document.createElement('div');
   info.className = 'product-info';
 
+  if(item.category && CATEGORIES[item.category]){
+    const tag = document.createElement('span');
+    tag.className = 'featured-tag';
+    tag.style.background = 'var(--denim)';
+    tag.textContent = CATEGORIES[item.category];
+    info.appendChild(tag);
+  }
+
   const h1 = document.createElement('h1');
   h1.textContent = item.name;
 
