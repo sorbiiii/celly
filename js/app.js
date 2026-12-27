@@ -1,5 +1,4 @@
-// Numero WhatsApp del negozio (formato internazionale, senza + o spazi)
-const WHATSAPP_NUMBER = "393773024887";
+// Disegna la vetrina: ogni card porta alla pagina dedicata della borsetta.
 
 function renderProducts(){
   const grid = document.getElementById('grid');
@@ -13,15 +12,17 @@ function renderProducts(){
     return;
   }
 
-  PRODUCTS.forEach(item => {
-    const card = document.createElement('div');
+  PRODUCTS.forEach((item, index) => {
+    const card = document.createElement('a');
     card.className = 'card';
+    card.href = `product.html?id=${index}`;
 
     const imgWrap = document.createElement('div');
     imgWrap.className = 'img';
-    if(item.photo){
+    const firstPhoto = item.photos && item.photos[0];
+    if(firstPhoto){
       const img = document.createElement('img');
-      img.src = 'images/' + item.photo;
+      img.src = 'images/' + firstPhoto;
       img.alt = item.name;
       imgWrap.appendChild(img);
     } else {
@@ -41,16 +42,8 @@ function renderProducts(){
     price.className = 'price';
     price.textContent = item.price ? `€ ${Number(item.price).toFixed(2)}` : '';
 
-    const btn = document.createElement('button');
-    btn.textContent = 'Chiedi info';
-    btn.addEventListener('click', () => {
-      const text = encodeURIComponent(`Ciao! Sono interessata alla borsetta "${item.name}".`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
-    });
-
     body.appendChild(h3);
     body.appendChild(price);
-    body.appendChild(btn);
 
     card.appendChild(imgWrap);
     card.appendChild(body);
