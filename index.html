@@ -12,18 +12,6 @@
 
 <header></header>
 
-<!-- Menu principale: scorciatoie per categoria + voce "Filtri" -->
-<nav id="mainMenu" class="main-menu">
-  <div class="menu-head">
-    <span class="menu-logo">Rovere &amp; Cielo</span>
-    <button id="closeMainMenu" class="icon-btn" aria-label="Chiudi menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-  </div>
-  <div id="menuCategoryList" class="menu-list"></div>
-  <button id="openFilters" class="menu-filters-btn">FILTRI</button>
-</nav>
-
 <!-- Pannello filtri: categoria + ordinamento, si apre a destra -->
 <aside id="filterPanel" class="filter-panel">
   <div class="panel-head">
@@ -50,7 +38,14 @@
 <section id="featured"></section>
 
 <main>
-  <div id="grid" class="grid"></div>
+  <div class="shop">
+    <!-- Menu categorie: sempre visibile, orizzontale su mobile, colonna fissa su desktop -->
+    <nav id="categoryNav" class="category-nav"></nav>
+
+    <div class="shop-main">
+      <div id="grid" class="grid"></div>
+    </div>
+  </div>
 </main>
 
 <footer></footer>
