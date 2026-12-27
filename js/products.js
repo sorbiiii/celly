@@ -24,7 +24,7 @@ const DATA = {
    "price": 35,
    "description": "Borsa compatta in tessuto celeste, perfetta per l'uso quotidiano.",
    "category": "pochette",
-   "color": "Celeste",
+   "color": "Midnight Black",
    "photos": [
     "foto-1798395700676.jpg"
    ]
@@ -34,7 +34,7 @@ const DATA = {
    "price": 42,
    "description": "Borsa in denim dal taglio classico, resistente e versatile.",
    "category": "borsette",
-   "color": "Blu",
+   "color": "Deep Denim",
    "photos": [
     "foto-1798395713226.jpg"
    ]
@@ -44,7 +44,7 @@ const DATA = {
    "price": 55,
    "description": "Borsa capiente color rovere, ideale per ogni occasione.",
    "category": "tracolla",
-   "color": "Marrone",
+   "color": "Classic Blue",
    "photos": [
     "foto-1798395723798.jpg"
    ]
