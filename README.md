@@ -17,7 +17,7 @@ rovere-e-cielo/
 └── images/                 → qui vanno le foto delle borsette
 ```
 
-## Come aggiungere una borsetta (con più foto)
+## Come aggiungere una borsetta (con più foto e categoria)
 
 1. Carica le foto nella cartella `images/` (es. `images/borsa-celeste-1.jpg`, `images/borsa-celeste-2.jpg`).
 2. Apri `js/products.js` e aggiungi un blocco così:
@@ -27,6 +27,8 @@ rovere-e-cielo/
   name: "Nome della borsetta",
   price: 40,
   description: "Una breve descrizione della borsetta.",
+  category: "categoria1",   // categoria1, categoria2 o categoria3
+  featured: false,            // true solo sulla borsetta più richiesta (una sola!)
   photos: ["borsa-celeste-1.jpg", "borsa-celeste-2.jpg", "borsa-celeste-3.jpg"]
 }
 ```
@@ -34,6 +36,29 @@ rovere-e-cielo/
 Puoi mettere quante foto vuoi: nella pagina della borsetta si potranno scorrere con le frecce o trascinando.
 
 3. Salva e carica le modifiche su GitHub: il sito si aggiorna da solo.
+
+## Come cambiare i nomi delle categorie
+
+In cima a `js/products.js` trovi:
+
+```js
+const CATEGORIES = {
+  categoria1: "Categoria 1",
+  categoria2: "Categoria 2",
+  categoria3: "Categoria 3"
+};
+```
+
+Cambia solo i testi a destra (es. `"Categoria 1"` → `"Borse eleganti"`) — il sito si aggiorna da solo, non serve toccare altro.
+
+## Il menu e i filtri
+
+- L'icona ☰ nell'header apre il **menu principale** a sinistra, con una scorciatoia per ogni categoria ("vedi tutto") e, in fondo, il bottone **FILTRI**.
+- Cliccando **FILTRI** si apre il **pannello filtri** a destra, dove puoi scegliere la categoria e l'ordinamento (novità, prezzo crescente, prezzo decrescente) e poi confermare con "VEDI RISULTATI".
+
+## La borsetta "più richiesta"
+
+In apertura del sito compare una sola borsetta in evidenza, con la scritta "La più richiesta". È quella con `featured: true` in `js/products.js`. Per cambiarla, metti `true` su quella che vuoi mostrare e `false` su tutte le altre (deve essercene sempre e solo una a `true`).
 
 ## Come cambiare WhatsApp e Instagram
 
