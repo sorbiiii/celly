@@ -51,10 +51,10 @@ const CATEGORIES = {
 
 Cambia solo i testi a destra (es. `"Categoria 1"` → `"Borse eleganti"`) — il sito si aggiorna da solo, non serve toccare altro.
 
-## Il menu e i filtri
+## Il menu categorie e i filtri
 
-- L'icona ☰ nell'header apre il **menu principale** a sinistra, con una scorciatoia per ogni categoria ("vedi tutto") e, in fondo, il bottone **FILTRI**.
-- Cliccando **FILTRI** si apre il **pannello filtri** a destra, dove puoi scegliere la categoria e l'ordinamento (novità, prezzo crescente, prezzo decrescente) e poi confermare con "VEDI RISULTATI".
+- Il menu delle categorie ("Vedi tutto" + le 3 categorie) è **sempre visibile**: su telefono è una riga orizzontale scorrevole sotto l'header, su computer è una colonna fissa a sinistra della vetrina.
+- Il bottone **FILTRI** nell'header apre il **pannello filtri** a destra, dove puoi scegliere la categoria e l'ordinamento (novità, prezzo crescente, prezzo decrescente) e poi confermare con "VEDI RISULTATI".
 
 ## La borsetta "più richiesta"
 
