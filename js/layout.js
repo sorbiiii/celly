@@ -38,3 +38,20 @@
   addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
   menu.addEventListener('click', e => { if(e.target.closest('a')) setMenu(false); });
 })();
+
+// Footer, uguale su tutte le pagine; le categorie arrivano dall'admin.
+(function(){
+  const list = items => items.map(([u,t]) => `<a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${t}</a>`).join('');
+  const cols = [
+    ['Supporto', [['contatti.html','Contatti'],['taglie.html','Guida alle misure'],['spedizioni.html','Spedizioni'],['pagamenti.html','Pagamenti'],['resi.html','Resi e rimborsi']]],
+    ['Seguici', [[CONFIG.instagramUrl,'Instagram'],[`https://wa.me/${CONFIG.whatsappNumber}`,'WhatsApp']]],
+    ['Azienda', [['chi-siamo.html','Chi siamo']]],
+    ['Politiche', [['privacy.html','Politica sulla privacy'],['termini.html','Condizioni di vendita'],['garanzia.html','Garanzia legale'],['cookie.html','Cookie'],['accessibilita.html','Accessibilità']]]
+  ];
+  const crumbs = [['index.html','Rovere &amp; Cielo'], ...Object.entries(CATEGORIES).map(([k,l]) => [`index.html?c=${k}`, l]), ['index.html?c=all','Vedi tutto']];
+  document.body.insertAdjacentHTML('beforeend', `<footer class="site-footer">
+    <div class="cols">${cols.map(([h,l]) => `<div><h2>${h}</h2>${list(l)}</div>`).join('')}</div>
+    <nav class="crumbs" aria-label="Categorie">${list(crumbs)}</nav>
+    <div class="legal"><span>Italia</span><span>© ${new Date().getFullYear()} Rovere &amp; Cielo. Tutti i diritti riservati</span></div>
+  </footer>`);
+})();
