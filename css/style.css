@@ -12,21 +12,30 @@
 
 *{box-sizing:border-box}
 
+html{scroll-behavior:smooth}
+
 body{
   margin:0;
   font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
   background:linear-gradient(180deg,var(--sky-pale) 0%,var(--white) 40%);
   color:var(--ink);
   min-height:100vh;
+  display:flex;
+  flex-direction:column;
 }
+
+/* ---------- Header ---------- */
 
 header{
   position:sticky;top:0;
-  padding:16px 20px;
+  padding:14px 20px;
   background:rgba(255,255,255,.8);
   backdrop-filter:blur(14px) saturate(160%);
   border-bottom:1px solid rgba(127,200,232,.35);
   z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
 .brand{
@@ -34,7 +43,29 @@ header{
   font-weight:700;
   letter-spacing:-0.01em;
   color:var(--rovere-deep);
+  text-decoration:none;
 }
+
+.cart-btn{
+  border:none;
+  background:transparent;
+  color:var(--denim);
+  cursor:pointer;
+  padding:8px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  transition:background 150ms ease, color 150ms ease;
+}
+
+.cart-btn:hover{
+  background:var(--sky-pale);
+  color:var(--rovere-deep);
+}
+
+.cart-btn svg{width:22px;height:22px}
+
+/* ---------- Hero ---------- */
 
 .hero{
   text-align:center;
@@ -60,7 +91,11 @@ main{
   max-width:1080px;
   margin:0 auto;
   padding:0 20px 80px;
+  width:100%;
+  flex:1;
 }
+
+/* ---------- Grid & cards ---------- */
 
 .grid{
   display:grid;
@@ -76,6 +111,14 @@ main{
   box-shadow:0 10px 28px -16px rgba(47,143,192,.35);
   display:flex;
   flex-direction:column;
+  text-decoration:none;
+  color:inherit;
+  transition:transform 150ms ease, box-shadow 150ms ease;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 32px -16px rgba(47,143,192,.45);
 }
 
 .card .img{
@@ -119,8 +162,16 @@ main{
   font-size:1.05rem;
 }
 
-.card button{
-  margin-top:auto;
+.empty{
+  text-align:center;
+  color:var(--denim);
+  padding:60px 20px;
+  font-size:1rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn{
   border:none;
   border-radius:10px;
   background:var(--rovere);
@@ -130,26 +181,179 @@ main{
   font-weight:600;
   cursor:pointer;
   transition:transform 100ms ease-out;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
 }
 
-.card button:active{
+.btn:active{
   transform:scale(.97);
 }
 
-.empty{
-  text-align:center;
+/* ---------- Product page ---------- */
+
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
   color:var(--denim);
-  padding:60px 20px;
-  font-size:1rem;
+  text-decoration:none;
+  font-size:.92rem;
+  margin:20px 0 10px;
 }
 
+.back-link:hover{
+  color:var(--rovere-deep);
+}
+
+.product{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:36px;
+  align-items:start;
+  padding-top:10px;
+}
+
+@media (max-width:720px){
+  .product{grid-template-columns:1fr}
+}
+
+.carousel{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--sky-light),var(--sky));
+  aspect-ratio:1/1;
+}
+
+.carousel .track{
+  display:flex;
+  height:100%;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
+
+.carousel .track::-webkit-scrollbar{display:none}
+
+.carousel .track > div{
+  flex:0 0 100%;
+  scroll-snap-align:start;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.carousel .track img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.carousel .ph{
+  color:var(--white);
+  font-size:14px;
+  opacity:.85;
+}
+
+.carousel .arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(255,255,255,.85);
+  border:none;
+  border-radius:50%;
+  width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  color:var(--ink);
+  box-shadow:0 4px 12px rgba(27,58,74,.2);
+}
+
+.carousel .arrow.prev{left:10px}
+.carousel .arrow.next{right:10px}
+.carousel .arrow svg{width:18px;height:18px}
+
+.carousel .dots{
+  position:absolute;
+  bottom:12px;left:0;right:0;
+  display:flex;
+  justify-content:center;
+  gap:6px;
+}
+
+.carousel .dots button{
+  width:7px;height:7px;
+  border-radius:50%;
+  border:none;
+  background:rgba(255,255,255,.6);
+  cursor:pointer;
+  padding:0;
+}
+
+.carousel .dots button.active{
+  background:var(--white);
+  transform:scale(1.3);
+}
+
+.product-info h1{
+  font-size:clamp(1.5rem,4vw,2rem);
+  margin:0 0 8px;
+  letter-spacing:-0.02em;
+}
+
+.product-info .price{
+  color:var(--rovere-deep);
+  font-weight:700;
+  font-size:1.3rem;
+  margin-bottom:14px;
+}
+
+.product-info p.description{
+  color:var(--denim);
+  line-height:1.5;
+  margin-bottom:22px;
+}
+
+/* ---------- Footer ---------- */
+
 footer{
+  margin-top:40px;
+  border-top:1px solid rgba(127,200,232,.4);
+  padding:28px 20px 34px;
   text-align:center;
-  padding:30px 20px;
   color:var(--denim);
   font-size:.85rem;
 }
 
+footer .socials{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:12px;
+}
+
+footer .socials a{
+  width:38px;height:38px;
+  border-radius:50%;
+  background:var(--sky-pale);
+  color:var(--rovere-deep);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background 150ms ease, transform 150ms ease;
+}
+
+footer .socials a:hover{
+  background:var(--sky-light);
+  transform:translateY(-2px);
+}
+
+footer .socials svg{width:19px;height:19px}
+
 @media (prefers-reduced-motion: reduce){
-  .card button{ transition:none; }
+  html{scroll-behavior:auto}
+  .card, .btn, .cart-btn, footer .socials a{transition:none}
 }
