@@ -11,7 +11,12 @@ const DATA = {
   "Blu": "#3f5f87",
   "Marrone": "#7a5a40",
   "Nero": "#1d1d1d",
-  "Beige": "#e3d5b0"
+  "Beige": "#e3d5b0",
+  "Ice Blue": "#b7d0db",
+  "Sky Denim": "#82afcf",
+  "Classic Blue": "#275981",
+  "Deep Denim": "#22394b",
+  "Midnight Black": "#030e17"
  },
  "PRODUCTS": [
   {
