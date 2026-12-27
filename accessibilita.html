@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibilità — Rovere &amp; Cielo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header></header>
+<main class="page"><h1>Accessibilità</h1><p>Vogliamo che il sito sia utilizzabile da tutti, anche da tastiera e da telefono. Non è ancora stata fatta una verifica formale di conformità.</p><p>Se trovi una difficoltà <a href="contatti.html">scrivici</a>: ti daremo le informazioni in un altro modo.</p></main>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/layout.js"></script>
+<script>
+document.querySelectorAll('[data-wa]').forEach(a => a.href = 'https://wa.me/' + CONFIG.whatsappNumber);
+document.querySelectorAll('[data-ig]').forEach(a => a.href = CONFIG.instagramUrl);
+</script>
+</body>
+</html>
