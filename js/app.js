@@ -1,5 +1,5 @@
-// Vetrina: borsetta più richiesta in apertura, menu a sinistra con scorciatoie
-// per categoria, pannello filtri a destra (categoria + ordinamento).
+// Vetrina: borsetta più richiesta in apertura, menu categorie sempre visibile
+// (orizzontale su mobile, colonna fissa su desktop), pannello filtri a destra.
 
 let activeCategory = 'all';
 let pendingCategory = 'all'; // scelta nel pannello filtri, non ancora applicata
@@ -37,36 +37,25 @@ function renderFeatured(){
   `;
 }
 
-/* ---------- Menu principale (sinistra) ---------- */
+/* ---------- Menu categorie: sempre visibile ---------- */
 
-function renderMainMenu(){
-  const list = document.getElementById('menuCategoryList');
-  const entries = [['all', 'Tutte le borsette'], ...Object.entries(CATEGORIES)];
+function renderCategoryNav(){
+  const nav = document.getElementById('categoryNav');
+  const entries = [['all', 'Vedi tutto'], ...Object.entries(CATEGORIES)];
 
-  list.innerHTML = '';
+  nav.innerHTML = '';
   entries.forEach(([key, label], i) => {
-    const row = document.createElement('button');
-    row.className = 'menu-row';
-    row.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span> ${label} <span class="see-all">VEDI TUTTO</span>`;
-    row.addEventListener('click', () => {
+    const btn = document.createElement('button');
+    btn.className = 'category-nav-item' + (activeCategory === key ? ' active' : '');
+    btn.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span> ${label}`;
+    btn.addEventListener('click', () => {
       activeCategory = key;
       pendingCategory = key;
-      renderPanelCategories();
+      renderCategoryNav();
       renderGrid();
-      closeMainMenu();
     });
-    list.appendChild(row);
+    nav.appendChild(btn);
   });
-}
-
-function openMainMenu(){
-  document.getElementById('mainMenu').classList.add('open');
-  document.getElementById('overlay').classList.add('open');
-}
-
-function closeMainMenu(){
-  document.getElementById('mainMenu').classList.remove('open');
-  document.getElementById('overlay').classList.remove('open');
 }
 
 /* ---------- Pannello filtri (destra) ---------- */
@@ -108,7 +97,6 @@ function openFilterPanel(){
   pendingSort = activeSort;
   renderPanelCategories();
   renderSortOptions();
-  closeMainMenu();
   document.getElementById('filterPanel').classList.add('open');
   document.getElementById('overlay').classList.add('open');
 }
@@ -121,6 +109,7 @@ function closeFilterPanel(){
 function applyFilters(){
   activeCategory = pendingCategory;
   activeSort = pendingSort;
+  renderCategoryNav();
   renderGrid();
   closeFilterPanel();
 }
@@ -195,19 +184,11 @@ function renderGrid(){
 
 document.addEventListener('DOMContentLoaded', () => {
   renderFeatured();
-  renderMainMenu();
+  renderCategoryNav();
   renderGrid();
-
-  document.getElementById('openMainMenu').addEventListener('click', openMainMenu);
-  document.getElementById('closeMainMenu').addEventListener('click', closeMainMenu);
 
   document.getElementById('openFilters').addEventListener('click', openFilterPanel);
   document.getElementById('closeFilters').addEventListener('click', closeFilterPanel);
-
   document.getElementById('applyFilters').addEventListener('click', applyFilters);
-
-  document.getElementById('overlay').addEventListener('click', () => {
-    closeMainMenu();
-    closeFilterPanel();
-  });
+  document.getElementById('overlay').addEventListener('click', closeFilterPanel);
 });
