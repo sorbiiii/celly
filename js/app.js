@@ -1,11 +1,12 @@
 // Vetrina: griglia, categorie, filtri (ordine, prezzo, colore) e vista.
 const prices = PRODUCTS.map(p => p.price || 0);
-const MIN = Math.min(...prices), MAX = Math.max(...prices);
+const MIN = prices.length ? Math.min(...prices) : 0, MAX = prices.length ? Math.max(...prices) : 0;
 const SORTS = [['new','Novità'],['asc','Prezzo crescente'],['desc','Prezzo decrescente']];
 let state = { cat: new URLSearchParams(location.search).get('c') || 'all', sort:'new', min:MIN, max:MAX, color:'' };
 let draft = { ...state };
 const $ = id => document.getElementById(id);
 const eur = n => Number(n).toFixed(2).replace('.', ',') + ' EUR';
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 
 function renderGrid(){
   const items = PRODUCTS.map((p,i) => ({p,i})).filter(({p}) =>
@@ -17,12 +18,12 @@ function renderGrid(){
   $('grid').innerHTML = items.length ? items.map(({p,i}) => `
     <article class="card">
       <a href="product.html?id=${i}">
-        <div class="img">${p.photos?.[0] ? `<img src="images/${p.photos[0]}" alt="${p.name}" loading="lazy">` : 'Foto in arrivo'}</div>
-        <h2>${p.name}</h2>
+        <div class="img">${p.photos?.[0] ? `<img src="images/${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">` : 'Foto in arrivo'}</div>
+        <h2>${esc(p.name)}</h2>
         <div>${p.price ? eur(p.price) : ''}</div>
         ${COLORS[p.color] ? `<i class="swatch" style="background:${COLORS[p.color]}" title="${p.color}"></i>` : ''}
       </a>
-      <a class="plus" target="_blank" rel="noopener" aria-label="Chiedi ${p.name} su WhatsApp"
+      <a class="plus" target="_blank" rel="noopener" aria-label="Chiedi ${esc(p.name)} su WhatsApp"
          href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Ciao! Sono interessata alla borsetta "${p.name}".`)}">+</a>
     </article>`).join('') : '<p class="empty">Nessuna borsetta con questi filtri. Prova a toglierne uno.</p>';
 }
