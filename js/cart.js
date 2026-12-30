@@ -8,7 +8,7 @@
   const $ = id => document.getElementById(id);
   // Solo le borsette ancora in vendita, con prezzo e foto aggiornati
   const rows = () => read().map(r => ({ qty:Math.max(1, Math.min(99, parseInt(r.qty, 10) || 1)), p:PRODUCTS.find(p => p.name === r.name) })).filter(r => r.p);
-  let sb = null, user = null, synced = false;
+  let sb = null, user = null, synced = false, authReady = false;
 
   function change(name, delta){
     const items = read();
@@ -46,6 +46,8 @@
   }
 
   function render(){
+    // finché Supabase non risponde vale l'ultimo accesso ricordato dal browser
+    document.body.classList.toggle('logged', authReady ? !!user : !!get('rc-owner'));
     const list = rows(), count = list.reduce((n,r) => n + r.qty, 0);
     const badge = $('cartCount');
     if(badge){ badge.textContent = count; badge.hidden = !count; }
@@ -160,6 +162,7 @@
         const next = session?.user || null;
         const isNew = next && next.id !== user?.id;
         user = next;
+        authReady = true;
         if(!user) synced = false;
         accountPage(); render();
         if(isNew) sync();
