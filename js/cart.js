@@ -50,8 +50,13 @@
     const badge = $('cartCount');
     if(badge){ badge.textContent = count; badge.hidden = !count; }
     if(!$('cart')) return;
+    // Fino a 5 borsette non ancora nel carrello, le più recenti per prime
+    const others = PRODUCTS.map((p,i) => ({p,i})).filter(({p}) => p.photos?.[0] && !list.some(r => r.p === p)).reverse().slice(0,5);
+    $('suggest').innerHTML = others.length ? `<h2>Potrebbe interessarti</h2><div>${others.map(({p,i}) =>
+      `<a href="product.html?id=${i}"><img src="images/${esc(p.photos[0])}" alt="${esc(p.name)}" loading="lazy"></a>`).join('')}</div>` : '';
     if(!list.length){
-      $('cart').innerHTML = '<p>Il carrello è vuoto. <a href="index.html">Scegli una borsetta</a>.</p>';
+      $('cart').innerHTML = `<svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 6h14v16H5zM9 6c0-4 6-4 6 0"/></svg>
+        <p class="upper">Il tuo carrello è vuoto</p><p>Gli articoli aggiunti verranno mostrati qui</p>`;
       return;
     }
     const total = list.reduce((n,r) => n + (r.p.price || 0) * r.qty, 0);
