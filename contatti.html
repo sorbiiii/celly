@@ -4,18 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contatti — Rovere &amp; Cielo</title>
+<link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header></header>
-<main class="page"><h1>Contatti</h1><p>Per disponibilità, ordini e assistenza scrivici su <a data-wa>WhatsApp</a> o su <a data-ig>Instagram</a>.</p><p>Venditore: <mark>[DA COMPLETARE: nome e cognome o ragione sociale, indirizzo, email, partita IVA se presente]</mark></p></main>
+<main class="page"><h1>Contatti</h1><p>Per disponibilità, ordini e assistenza scrivici su <a data-wa>WhatsApp</a><span> o su <a data-ig>Instagram</a></span>.</p><p>Venditore: <mark>[DA COMPLETARE: nome e cognome o ragione sociale, indirizzo, email, partita IVA se presente]</mark></p></main>
 <script src="js/config.js"></script>
 <script src="js/products.js"></script>
+<script src="js/util.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/layout.js"></script>
-<script>
-document.querySelectorAll('[data-wa]').forEach(a => a.href = 'https://wa.me/' + CONFIG.whatsappNumber);
-document.querySelectorAll('[data-ig]').forEach(a => a.href = CONFIG.instagramUrl);
-</script>
 </body>
 </html>
