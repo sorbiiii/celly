@@ -13,11 +13,12 @@
     <a class="brand" href="index.html">Rovere &amp; Cielo</a>
     <nav class="cats">${links(true)}</nav>
     ${isShop ? `<button class="filters-link" id="openFilters">Filtri</button>
-    <div class="view"><span>Vista</span><button data-view="2" class="active">2</button><button data-view="3">3</button></div>` : ''}`;
+    <div class="view"><span>Vista</span><button data-view="2" class="active">2</button><button data-view="3">3</button></div>` : ''}
+    <a class="cart-link" href="carrello.html" aria-label="Carrello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><b id="cartCount" hidden></b></a>`;
 
   header.insertAdjacentHTML('afterend', `
     <div id="menu" class="menu" inert>
-      <nav>${links(false)}</nav>
+      <nav>${links(false)}<a href="account.html">Il tuo account</a></nav>
       <div class="menu-foot"><a href="${wa}" target="_blank" rel="noopener">WhatsApp</a><a href="${CONFIG.instagramUrl}" target="_blank" rel="noopener">Instagram</a></div>
     </div>`);
 
@@ -43,7 +44,7 @@
 (function(){
   const list = items => items.map(([u,t]) => `<a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${t}</a>`).join('');
   const cols = [
-    ['Supporto', [['contatti.html','Contatti'],['taglie.html','Guida alle misure'],['spedizioni.html','Spedizioni'],['pagamenti.html','Pagamenti'],['resi.html','Resi e rimborsi']]],
+    ['Supporto', [['carrello.html','Carrello'],['account.html','Il tuo account'],['contatti.html','Contatti'],['taglie.html','Guida alle misure'],['spedizioni.html','Spedizioni'],['pagamenti.html','Pagamenti'],['resi.html','Resi e rimborsi']]],
     ['Seguici', [[CONFIG.instagramUrl,'Instagram'],[`https://wa.me/${CONFIG.whatsappNumber}`,'WhatsApp']]],
     ['Azienda', [['chi-siamo.html','Chi siamo']]],
     ['Politiche', [['privacy.html','Politica sulla privacy'],['termini.html','Condizioni di vendita'],['garanzia.html','Garanzia legale'],['cookie.html','Cookie'],['accessibilita.html','Accessibilità']]]

@@ -5,5 +5,9 @@ const CONFIG = {
   whatsappNumber: "393773024887",
 
   // Link al tuo profilo Instagram (sostituisci "tuoaccount" col tuo username)
-  instagramUrl: "https://instagram.com/tuoaccount"
+  instagramUrl: "https://instagram.com/tuoaccount",
+
+  // Accesso con email e password: incolla i due valori del tuo progetto Supabase
+  supabaseUrl: "",
+  supabaseKey: ""   // chiave "publishable" (o "anon"), MAI quella "secret"
 };

@@ -128,6 +128,13 @@ function renderProduct(){
   info.appendChild(h1);
   info.appendChild(price);
   if(item.description) info.appendChild(desc);
+  const add = document.createElement('button');
+  add.className = 'ask';
+  add.dataset.add = item.name;
+  add.textContent = 'Aggiungi al carrello';
+  btn.className = 'ask secondary';
+
+  info.appendChild(add);
   info.appendChild(btn);
 
   container.appendChild(carousel);
