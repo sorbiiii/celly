@@ -215,3 +215,25 @@ header{text-transform:none}
   .view{margin-right:52px}
   .filters-link{margin-right:162px}
 }
+
+/* Pagina carrello */
+.bag header .brand,.bag header .cats,.bag header .cart-link{display:none}
+.bag header{justify-content:flex-start;min-height:56px}
+.bag .burger span{width:32px}
+.side{position:absolute;z-index:31;top:18px;right:20px;display:flex;gap:24px;text-transform:uppercase}
+.menu-open .side{visibility:hidden}
+.bag main,.side{--rovere:#000;--cielo:#eee;--serif:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;font-weight:300}
+.bag #cart{min-height:320px;max-width:560px;padding-top:56px}
+.bag-icon{width:32px;height:32px}
+.upper,#suggest h2{text-transform:uppercase}
+.bag .line img{border-radius:0;background:none}
+#suggest h2{font:inherit;margin:40px 0 32px}
+#suggest div{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+#suggest img{width:100%;aspect-ratio:4/5;object-fit:contain;mix-blend-mode:multiply}
+@media(min-width:861px){
+  .bag header{padding-top:24px}
+  .side{top:220px;right:40px;flex-direction:column;align-items:flex-end;gap:36px}
+  .bag main{padding:0 14.5% 80px}
+  .bag #cart{min-height:440px;margin-left:15%;padding-top:180px}
+  #suggest div{grid-template-columns:repeat(5,1fr);gap:48px}
+}
