@@ -3,8 +3,6 @@
   const get = k => localStorage.getItem(k);
   const read = () => { try { return JSON.parse(get('rc-cart')) || []; } catch { return []; } };
   const store = items => localStorage.setItem('rc-cart', JSON.stringify(items));
-  const eur = n => Number(n).toFixed(2).replace('.', ',') + ' EUR';
-  const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
   const $ = id => document.getElementById(id);
   // Solo le borsette ancora in vendita, con prezzo e foto aggiornati
   const rows = () => read().map(r => ({ qty:Math.max(1, Math.min(99, parseInt(r.qty, 10) || 1)), p:PRODUCTS.find(p => p.name === r.name) })).filter(r => r.p);
@@ -52,13 +50,11 @@
     const badge = $('cartCount');
     if(badge){ badge.textContent = count; badge.hidden = !count; }
     if(!$('cart')) return;
-    // Fino a 5 borsette non ancora nel carrello, le più recenti per prime
-    const others = PRODUCTS.map((p,i) => ({p,i})).filter(({p}) => p.photos?.[0] && !list.some(r => r.p === p)).reverse().slice(0,5);
-    $('suggest').innerHTML = others.length ? `<h2>Potrebbe interessarti</h2><div>${others.map(({p,i}) =>
-      `<a href="product.html?id=${i}"><img src="images/${esc(p.photos[0])}" alt="${esc(p.name)}" loading="lazy"></a>`).join('')}</div>` : '';
+    $('suggest').innerHTML = suggestions(list.map(r => r.p));
     if(!list.length){
       $('cart').innerHTML = `<svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 6h14v16H5zM9 6c0-4 6-4 6 0"/></svg>
-        <p class="upper">Il tuo carrello è vuoto</p><p>Gli articoli aggiunti verranno mostrati qui</p>`;
+        <p class="upper">Il tuo carrello è vuoto</p><p>Gli articoli aggiunti verranno mostrati qui</p>
+        <a class="ask" href="index.html">Guarda le borse</a>`;
       return;
     }
     const total = list.reduce((n,r) => n + (r.p.price || 0) * r.qty, 0);

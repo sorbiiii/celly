@@ -121,6 +121,8 @@ $('panel').addEventListener('change', async e => {
 });
 $('publish').onclick = async () => {
   if(data.PRODUCTS.some(p => !p.name.trim())) return say('C’è un articolo senza nome.');
+  const names = data.PRODUCTS.map(p => slug(p.name));
+  if(new Set(names).size < names.length) return say('Due articoli hanno lo stesso nome: cambiane uno.');
   const text = `// File gestito dalla pagina admin.html: meglio non modificarlo a mano.\nconst DATA = ${JSON.stringify(data, null, 1)};\nconst { CATEGORIES, COLORS, PRODUCTS } = DATA;\n`;
   $('publish').disabled = true; say('Pubblico…');
   try{

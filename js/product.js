@@ -1,9 +1,9 @@
 // Disegna la pagina di una singola borsetta, con carosello foto scorribile.
 
-function getProductId(){
-  const params = new URLSearchParams(window.location.search);
-  const id = parseInt(params.get('id'), 10);
-  return Number.isInteger(id) ? id : null;
+// Il link usa il nome della borsa; i vecchi link con il numero funzionano ancora.
+function findProduct(){
+  const id = new URLSearchParams(location.search).get('id') || '';
+  return PRODUCTS.find(p => slug(p.name) === id) || (/^\d+$/.test(id) ? PRODUCTS[id] : null);
 }
 
 function buildCarousel(photos, name){
@@ -90,8 +90,7 @@ function buildCarousel(photos, name){
 
 function renderProduct(){
   const container = document.getElementById('product');
-  const id = getProductId();
-  const item = (id !== null) ? PRODUCTS[id] : null;
+  const item = findProduct();
 
   if(!item){
     container.innerHTML = '<p class="empty">Borsetta non trovata. <a href="index.html">Torna alla vetrina</a>.</p>';
@@ -111,7 +110,7 @@ function renderProduct(){
 
   const price = document.createElement('div');
   price.className = 'price';
-  price.textContent = item.price ? Number(item.price).toFixed(2).replace('.', ',') + ' EUR' : '';
+  price.textContent = item.price ? eur(item.price) : '';
 
   const desc = document.createElement('p');
   desc.className = 'description';
@@ -139,6 +138,7 @@ function renderProduct(){
 
   container.appendChild(carousel);
   container.appendChild(info);
+  document.getElementById('suggest').innerHTML = suggestions([item]);
 }
 
 document.addEventListener('DOMContentLoaded', renderProduct);

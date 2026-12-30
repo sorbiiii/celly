@@ -5,8 +5,6 @@ const SORTS = [['new','Novità'],['asc','Prezzo crescente'],['desc','Prezzo decr
 let state = { cat: new URLSearchParams(location.search).get('c') || 'all', sort:'new', min:MIN, max:MAX, color:'' };
 let draft = { ...state };
 const $ = id => document.getElementById(id);
-const eur = n => Number(n).toFixed(2).replace('.', ',') + ' EUR';
-const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 
 function renderGrid(){
   const items = PRODUCTS.map((p,i) => ({p,i})).filter(({p}) =>
@@ -17,11 +15,11 @@ function renderGrid(){
 
   $('grid').innerHTML = items.length ? items.map(({p,i}) => `
     <article class="card">
-      <a href="product.html?id=${i}">
+      <a href="${productUrl(p)}">
         <div class="img">${p.photos?.[0] ? `<img src="images/${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">` : 'Foto in arrivo'}</div>
         <h2>${esc(p.name)}</h2>
         <div>${p.price ? eur(p.price) : ''}</div>
-        ${COLORS[p.color] ? `<i class="swatch" style="background:${COLORS[p.color]}" title="${p.color}"></i>` : ''}
+        ${COLORS[p.color] ? `<i class="swatch" style="background:${COLORS[p.color]}" title="${esc(p.color)}"></i>` : ''}
       </a>
       <button class="plus" data-add="${esc(p.name)}">Aggiungi al carrello</button>
     </article>`).join('') : '<p class="empty">Nessuna borsetta con questi filtri. Prova a toglierne uno.</p>';
@@ -33,6 +31,11 @@ function renderPanel(){
     `<button data-color="${c}" class="${draft.color===c?'active':''}"><i class="swatch" style="background:${COLORS[c]}"></i>${c}</button>`).join('');
   $('minPrice').value = draft.min; $('maxPrice').value = draft.max;
   $('priceText').textContent = `${eur(draft.min)} - ${eur(draft.max)}`;
+}
+
+function countFilters(){
+  const n = (state.sort !== 'new') + (state.min > MIN || state.max < MAX) + !!state.color;
+  $('openFilters').textContent = n ? `Filtri (${n})` : 'Filtri';
 }
 
 function setPanel(open){
@@ -60,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-cat],[data-sort],[data-color],[data-view],#openFilters,#closeFilters,#applyFilters,#overlay');
+    const t = e.target.closest('[data-cat],[data-sort],[data-color],[data-view],#openFilters,#closeFilters,#applyFilters,#resetFilters,#overlay');
     if(!t) return;
     const d = t.dataset;
     if(d.cat){ e.preventDefault(); setCategory(d.cat); }
@@ -71,8 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b === t));
     }
     else if(t.id === 'openFilters') setPanel(true);
+    else if(t.id === 'resetFilters'){ draft = { ...draft, sort:'new', min:MIN, max:MAX, color:'' }; renderPanel(); }
     else {
-      if(t.id === 'applyFilters'){ state = { ...draft, cat: state.cat }; renderGrid(); }
+      if(t.id === 'applyFilters'){ state = { ...draft, cat: state.cat }; renderGrid(); countFilters(); }
       setPanel(false);
     }
   });
