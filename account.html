@@ -6,27 +6,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="login">
 
 <header></header>
 
-<main class="page">
-  <h1>Il tuo account</h1>
+<main>
   <div id="account">
-    <form id="authForm" class="auth" hidden>
-      <label>Email <input id="email" type="email" autocomplete="email" required></label>
-      <label>Password (almeno 8 caratteri) <input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
-      <button class="ask" value="login">Accedi</button>
-      <button class="ask secondary" value="signup">Crea un account</button>
-      <p>Come trattiamo i tuoi dati: <a href="privacy.html">politica sulla privacy</a>.</p>
+    <a class="wordmark" href="index.html">Rovere &amp; Cielo</a>
+    <form id="authForm" method="post" novalidate hidden>
+      <h1 id="authTitle">Accedi</h1>
+      <div class="field" id="emailField">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder=" " maxlength="254" aria-describedby="emailError" autocapitalize="none" spellcheck="false">
+          <label for="email">E-mail</label>
+          <p class="error" id="emailError"></p>
+        </div>
+      <div class="field" id="passwordField">
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder=" " maxlength="72" aria-describedby="passwordError" autocapitalize="none" spellcheck="false">
+          <label for="password">Password</label><button type="button" class="eye" data-eye="password">Mostra</button>
+          <p class="error" id="passwordError"></p>
+        </div>
+      <div class="field" id="confirmField" hidden>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder=" " maxlength="72" aria-describedby="confirmError" autocapitalize="none" spellcheck="false">
+          <label for="confirm">Ripeti la password</label><button type="button" class="eye" data-eye="confirm">Mostra</button>
+          <p class="error" id="confirmError"></p>
+        </div>
+      <button class="primary" id="authSubmit">Accedi</button>
+      <p id="switchText">Non hai ancora un account?</p>
+      <button type="button" class="outline" id="switch">Crea un account</button>
+      <p class="note">Come trattiamo i tuoi dati: <a href="privacy.html">politica sulla privacy</a>.</p>
     </form>
     <div id="logged" hidden>
+      <h1>Ciao!</h1>
       <p>Hai fatto l’accesso come <strong id="who"></strong>.</p>
-      <p><a href="carrello.html">Vai al carrello</a></p>
-      <button class="ask secondary" id="logout">Esci</button>
+      <a class="primary" href="carrello.html">Vai al carrello</a>
+      <button class="outline" id="logout">Esci</button>
     </div>
     <p id="authMsg" role="status"></p>
   </div>
+  <a class="window" id="window" href="index.html" aria-label="Guarda le borsette"></a>
 </main>
 
 <script src="js/config.js"></script>
