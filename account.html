@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Rovere & Cielo — Il tuo account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header></header>
+
+<main class="page">
+  <h1>Il tuo account</h1>
+  <div id="account">
+    <form id="authForm" class="auth" hidden>
+      <label>Email <input id="email" type="email" autocomplete="email" required></label>
+      <label>Password (almeno 8 caratteri) <input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+      <button class="ask" value="login">Accedi</button>
+      <button class="ask secondary" value="signup">Crea un account</button>
+      <p>Come trattiamo i tuoi dati: <a href="privacy.html">politica sulla privacy</a>.</p>
+    </form>
+    <div id="logged" hidden>
+      <p>Hai fatto l’accesso come <strong id="who"></strong>.</p>
+      <p><a href="carrello.html">Vai al carrello</a></p>
+      <button class="ask secondary" id="logout">Esci</button>
+    </div>
+    <p id="authMsg" role="status"></p>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

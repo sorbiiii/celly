@@ -74,9 +74,15 @@ const CONFIG = {
 
 ⚠️ **Ricordati di sostituire `tuoaccount` con il tuo vero username Instagram** — per ora è un segnaposto.
 
-## Il carrello
+## Carrello e accesso
 
-Nell'header c'è già l'icona del carrello, per ora senza funzione (è un segnaposto per quando vorrai aggiungere un vero carrello/checkout). Se in futuro vuoi che funzioni davvero, fammelo sapere.
+Il carrello (`carrello.html`) resta salvato nel browser e invia l'ordine al numero WhatsApp in `js/config.js`.
+Per attivare l'accesso con email e password:
+
+1. Crea un progetto gratuito su supabase.com (scegli una regione europea).
+2. In **SQL Editor** incolla ed esegui il contenuto di `supabase.sql`.
+3. In **Authentication → Sign In / Providers → Email** disattiva "Confirm email" (oppure configura un tuo SMTP: quello di prova non scrive ai clienti) e imposta la password minima a 8.
+4. Copia **Project URL** e **publishable key** in `js/config.js`, poi carica su GitHub.
 
 ## Come pubblicare il sito gratis con GitHub Pages
 
