@@ -7,7 +7,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
   const $ = id => document.getElementById(id);
   // Solo le borsette ancora in vendita, con prezzo e foto aggiornati
-  const rows = () => read().map(r => ({ qty:r.qty, p:PRODUCTS.find(p => p.name === r.name) })).filter(r => r.p);
+  const rows = () => read().map(r => ({ qty:Math.max(1, Math.min(99, parseInt(r.qty, 10) || 1)), p:PRODUCTS.find(p => p.name === r.name) })).filter(r => r.p);
   let sb = null, user = null, synced = false;
 
   function change(name, delta){
@@ -74,27 +74,70 @@
       ${user ? `<p>Carrello salvato nell’account ${esc(user.email)}.</p>` : '<p><a href="account.html">Accedi</a> per ritrovare il carrello anche su altri dispositivi.</p>'}`;
   }
 
+  const say = t => $('authMsg').textContent = t;
+  let signup = false, busy = false;
+
   function accountPage(){
     if(!$('account')) return;
-    const msg = t => $('authMsg').textContent = t;
-    $('authForm').hidden = !!user || !sb;
+    $('authForm').hidden = !!user;
     $('logged').hidden = !user;
-    if(!sb) return msg('L’accesso non è disponibile in questo momento. Il carrello resta salvato su questo dispositivo.');
-    if(user){ $('who').textContent = user.email; msg(''); }
+    if(user){ $('who').textContent = user.email; say(''); }
+    else if(!sb) say('L’accesso non è disponibile in questo momento. Il carrello resta salvato su questo dispositivo.');
+  }
+
+  function setError(id, text){
+    $(id + 'Error').textContent = text;
+    $(id).setAttribute('aria-invalid', !!text);
+  }
+
+  function check(id){
+    const v = $(id).value;
+    let error = '';
+    if(id === 'email') error = !v.trim() ? 'Il campo email è obbligatorio' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? 'Inserisci un indirizzo email valido' : '';
+    else if(!v) error = id === 'password' ? 'Il campo password è obbligatorio' : 'Ripeti la password';
+    else if(signup && id === 'password' && v.length < 8) error = 'La password deve avere almeno 8 caratteri';
+    else if(id === 'confirm' && v !== $('password').value) error = 'Le due password non coincidono';
+    setError(id, error);
+    return !error;
+  }
+
+  const fields = () => signup ? ['email','password','confirm'] : ['email','password'];
+
+  function setMode(next){
+    signup = next;
+    $('authTitle').textContent = $('authSubmit').textContent = signup ? 'Crea un account' : 'Accedi';
+    $('switch').textContent = signup ? 'Accedi' : 'Crea un account';
+    $('switchText').textContent = signup ? 'Hai già un account?' : 'Non hai ancora un account?';
+    $('confirmField').hidden = !signup;
+    $('password').autocomplete = signup ? 'new-password' : 'current-password';
+    $('confirm').value = '';
+    ['email','password','confirm'].forEach(id => setError(id, ''));
+    say('');
   }
 
   async function submit(e){
     e.preventDefault();
-    const msg = t => $('authMsg').textContent = t;
-    const signup = e.submitter?.value === 'signup';
+    if(busy) return;
+    say('');
+    const wrong = fields().filter(id => !check(id));
+    if(wrong.length) return $(wrong[0]).focus();
+    if(!sb) return say('Collegamento non ancora pronto. Riprova tra un momento.');
     const cred = { email:$('email').value.trim(), password:$('password').value };
-    msg('Un momento…');
-    const { data, error } = signup
-      ? await sb.auth.signUp({ ...cred, options:{ emailRedirectTo:location.href } })
-      : await sb.auth.signInWithPassword(cred);
-    if(error) msg(signup ? 'Registrazione non riuscita: ' + error.message : 'Accesso non riuscito. Controlla email e password.');
-    else if(!data.session) msg('Controlla la tua email per confermare la registrazione.');
-    else msg('');
+    busy = $('authSubmit').disabled = true;
+    say('Un momento…');
+    try {
+      const { data, error } = signup
+        ? await sb.auth.signUp({ ...cred, options:{ emailRedirectTo:location.href } })
+        : await sb.auth.signInWithPassword(cred);
+      if(error?.status === 429) say('Troppi tentativi. Aspetta qualche minuto e riprova.');
+      else if(error) say(signup ? 'Non è stato possibile creare l’account. Se sei già registrato, accedi.' : 'Email o password non corretti.');
+      else if(!data.session) say('Controlla la tua email per confermare la registrazione.');
+      else { say(''); $('authForm').reset(); }
+    } catch {
+      say('Connessione non riuscita. Riprova.');
+    } finally {
+      busy = $('authSubmit').disabled = false;
+    }
   }
 
   async function logout(){
@@ -108,6 +151,8 @@
     if(!CONFIG.supabaseUrl || !CONFIG.supabaseKey) return accountPage();
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+    s.integrity = 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';
+    s.crossOrigin = 'anonymous';
     s.onerror = accountPage;
     s.onload = () => {
       sb = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
@@ -137,7 +182,18 @@
   addEventListener('storage', render);
   addEventListener('pageshow', render);
   document.addEventListener('DOMContentLoaded', () => {
-    $('authForm')?.addEventListener('submit', submit);
+    if($('authForm')){
+      $('authForm').addEventListener('submit', submit);
+      $('switch').addEventListener('click', () => setMode(!signup));
+      ['email','password','confirm'].forEach(id => $(id).addEventListener('input', () => { if($(id + 'Error').textContent) check(id); }));
+      document.querySelectorAll('[data-eye]').forEach(b => b.addEventListener('click', () => {
+        const input = $(b.dataset.eye), show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        b.textContent = show ? 'Nascondi' : 'Mostra';
+      }));
+      const p = [...PRODUCTS].reverse().find(p => p.photos?.[0]);
+      if(p) $('window').innerHTML = `<img src="images/${esc(p.photos[0])}" alt="">`;
+    }
     render(); connect();
   });
 })();
