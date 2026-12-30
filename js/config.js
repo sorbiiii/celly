@@ -8,6 +8,6 @@ const CONFIG = {
   instagramUrl: "https://instagram.com/tuoaccount",
 
   // Accesso con email e password: incolla i due valori del tuo progetto Supabase
-  supabaseUrl: "",
-  supabaseKey: ""   // chiave "publishable" (o "anon"), MAI quella "secret"
+  supabaseUrl: "https://fqsxxzbyojxygqsaxcac.supabase.co",
+  supabaseKey: "sb_publishable_ARpdBbeLVY1HseE2o09N7Q_wed536FB"   // chiave "publishable" (o "anon"), MAI quella "secret"
 };
